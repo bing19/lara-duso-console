@@ -1,0 +1,67 @@
+/node_modules
+/vendor
+.env
+/.env.*
+!/.env.example
+.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+npm-debug.log
+yarn-error.log
+.idea
+
+*.log
+logs/
+
+# Laravel storage and cache
+/storage/app/
+/storage/logs/
+/storage/framework/cache/
+/storage/framework/sessions/
+/storage/framework/views/
+/bootstrap/cache/*.php
+/storage/*.key
+
+# Public uploads
+/public/service/
+/public/uploads/
+/public/storage/
+/public/media/
+/public/pma/
+/public/vendor/
+/public/embed/
+/public/images/
+/public/static/
+/public/hot
+/public/storage
+
+# Video
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+*.mpeg
+*.wmv
+
+# Large image formats
+*.tif
+*.tiff
+*.psd
+*.raw
+
+# Backups
+/duso-git-old-*/
+/duso.ua.tar
+*.tar
+*.tar.gz
+*.zip
+*.rar
+*.sql
+
+link
+pic
+size
+title
+views_count
+google*

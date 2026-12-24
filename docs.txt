@@ -1,0 +1,17 @@
+// Media uploader
+When u uploading a file on the server u have to add input type="file" to do it, after file uploaded, u can find it in /media/static folder. Then modal window is 
+launching for u to crop uploaded image.
+	1 - Upload new file
+		1) <input type="file" class="cropper-uploader" data-cropped-pic="#cat-pic-lg" data-cropped-input="#cat-pic-input-lg">
+		2) "data-cropped-pic" is a picture preview Id 
+		3) "data-cropped-input" is an input where to put link to the picture which u are gonna use for your form to append picture to a product or category etc
+		4) class="cropper-uploader" - to launch modal. Event listener added
+	2 - Media gallery
+		1) <a href="#" class="modal-media-gallery-launcher" data-folder-target="1" data-cropped-pic-target="#cat-pic-lg" data-cropped-input-target="#cat-pic-input-lg">Gallery</a>
+		2) class="modal-media-gallery-launcher" - to launch modal. Event listener added
+		3) data-folder-target="1" - to chose pictures folder on the server. U can put 
+			1. "1" for /media/common folder
+			2. "1.3333333333333333" for /media/banners folder
+			3. "1.99999999999999" for /media/fullwidth folder
+		4) "data-cropped-pic" is a picture preview Id 
+		5) "data-cropped-input" is an input where to put link to the picture which u are gonna use for your form to append picture to a product or category etc
