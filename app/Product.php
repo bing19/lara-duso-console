@@ -13,7 +13,7 @@ class Product extends Model
 
     public static function getAllProducts($source)
     {
-		$select = ['title', 'categories', 'avatar_cube', 'source', 'is_active', 'products.updated_at', 'products.id', 'products.views_count', 'products.reviewCount', 'products.rating'];
+		$select = ['title', 'categories', 'avatar_cube', 'source', 'is_active', 'products.updated_at', 'products.id', 'products.views_count', self::reviewCountSelect(), 'products.rating'];
 		$lang = App::getLocale();
 
 		$products = Product::join('products_translations', 
@@ -29,7 +29,7 @@ class Product extends Model
 
     public static function searchProducts($q, $source = '')
     {
-		$select = ['title', 'categories', 'avatar_cube', 'source', 'is_active', 'products.updated_at', 'products.id', 'products.views_count', 'products.reviewCount', 'products.rating'];
+		$select = ['title', 'categories', 'avatar_cube', 'source', 'is_active', 'products.updated_at', 'products.id', 'products.views_count', self::reviewCountSelect(), 'products.rating'];
 		$lang = App::getLocale();
 
 		$products = Product::join('products_translations', 
@@ -62,7 +62,7 @@ class Product extends Model
 
     public static function byBrand($q, $source = '')
     {
-		$select = ['title', 'categories', 'avatar_cube', 'source', 'is_active', 'products.updated_at', 'products.id', 'products.views_count', 'products.reviewCount', 'products.rating'];
+		$select = ['title', 'categories', 'avatar_cube', 'source', 'is_active', 'products.updated_at', 'products.id', 'products.views_count', self::reviewCountSelect(), 'products.rating'];
 		$lang = App::getLocale();
 
 		$products = Product::join('products_translations', 
@@ -75,6 +75,27 @@ class Product extends Model
 		)->orderBy('id', 'desc')->select($select)->paginate(15);
 
 		return $products;
+    }
+
+    /**
+     * Calculate the review count used by the admin product list.
+     *
+     * @return \Illuminate\Database\Query\Expression
+     */
+    private static function reviewCountSelect()
+    {
+		return DB::raw("(SELECT COUNT(*) FROM comments
+			WHERE comments.created_for = 'product'
+			AND comments.link = products.link
+			AND comments.is_active = 1
+			AND comments.user_name IS NOT NULL
+			AND comments.user_name <> ''
+			AND comments.user_email IS NOT NULL
+			AND comments.user_email <> ''
+			AND comments.message IS NOT NULL
+			AND comments.message <> ''
+			AND comments.stars BETWEEN 1 AND 5
+		) AS reviewCount");
     }
 
     public static function storeNewProd($info)
@@ -250,8 +271,6 @@ class Product extends Model
 				'is_active' => $is_active,
 				'is_top' => $info->is_top,
 				'is_sale' => $info->is_sale,
-				'reviewCount' => $info->reviewCount,
-				'rating' => $info->rating,
 				'price' => $info->price,
 				'link' => $info->product_link,
 				'special_price' => $info->special_price,

@@ -2,6 +2,7 @@
 
 return [
     'products' => 'Товары',
+    'reviews' => 'Отзывы',
     'list_products' => 'Список товаров',
     'new_product' => 'Добавить товар',
     'dashboard' => 'Панель управления',

@@ -76,6 +76,15 @@
 
             @if(Auth::user()->role !== '')
             <li class="nav-main-item">
+                <a class="nav-main-link {{ request()->is('products/reviews*') ? ' active' : '' }}" href="/products/reviews">
+                    <i class="nav-main-link-icon si si-bubbles"></i>
+                    <span class="nav-main-link-name">@lang('a.reviews')</span>
+                </a>
+            </li>
+            @endif
+
+            @if(Auth::user()->role !== '')
+            <li class="nav-main-item">
                 <a class="nav-main-link {{ request()->is('categories') ? ' active' : '' }}" href="/categories">
                     <i class="nav-main-link-icon si si-list"></i>
                     <span class="nav-main-link-name">@lang('a.prod_categories')</span>
