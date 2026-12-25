@@ -20,7 +20,7 @@
                         <a href="/mediafiles" class="btn btn-sm btn-default pl-0 pr-0" target="_blank"><small>@lang('a.or') @lang('a.uploadnew')</small></a>
                     </div>
                 </div>
-                <input type="hidden" id="cat-pic-input-sm" name="pic_sm" value="{{ $brand['brand_banner'] ?? '' }}" required>
+                <input type="hidden" id="cat-pic-input-sm" name="pic_sm" value="{{ $brand['brand_avatar'] ?? '' }}" required>
                 <div class="col-3" id="cat-pic-sm" onclick="deletePreview(this)">
                     @if(isset($brand))
                         @if($brand['brand_avatar'] !== '' && $brand['brand_avatar'] !== null)
