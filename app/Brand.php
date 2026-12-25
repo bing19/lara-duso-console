@@ -69,6 +69,8 @@ class Brand extends Model
 				'name' => $info->$language['title'],
 				'short_descr' => $info->$language['short_descr'],
 				'full_descr' => $info->$language['full_descr'],
+				'meta_title' => $info->$language['meta_title'] ?? null,
+				'meta_description' => $info->$language['meta_description'] ?? null,
 				'created_at' => date('Y-m-d h:i:s'),
 				'updated_at' => date('Y-m-d h:i:s')
 			]);
@@ -96,6 +98,8 @@ class Brand extends Model
 			$b[$value->lang]['name'] = $value->name;
 			$b[$value->lang]['short_descr'] = $value->short_descr;
 			$b[$value->lang]['full_descr'] = $value->full_descr;
+			$b[$value->lang]['meta_title'] = $value->meta_title;
+			$b[$value->lang]['meta_description'] = $value->meta_description;
 		}
 
 		return $b;
@@ -138,6 +142,8 @@ class Brand extends Model
 					'name' => $info->$language['title'],
 					'short_descr' => $info->$language['short_descr'],
 					'full_descr' => $info->$language['full_descr'],
+					'meta_title' => $info->$language['meta_title'] ?? null,
+					'meta_description' => $info->$language['meta_description'] ?? null,
 					'updated_at' => date('Y-m-d h:i:s')
 				]);
 		}

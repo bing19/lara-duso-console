@@ -3,6 +3,10 @@
 return [
     'products' => 'Товары',
     'reviews' => 'Отзывы',
+    'meta_title' => 'Meta Title',
+    'meta_description' => 'Meta Description',
+    'meta_title_hint' => 'Заголовок страницы для поисковых систем (необязательно).',
+    'meta_description_hint' => 'Описание страницы для поисковых систем (необязательно).',
     'list_products' => 'Список товаров',
     'new_product' => 'Добавить товар',
     'dashboard' => 'Панель управления',

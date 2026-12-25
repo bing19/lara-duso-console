@@ -117,6 +117,31 @@
                     >{{ $brand[$language->short]['full_descr'] ?? '' }}</textarea> 
                     <small class="describe">*@lang('a.brandfulldesc') (@lang('a.notrequired'))</small>
                 </div>
+                <div class="form-group">
+                    <label for="{{$language->short}}-meta_title">@lang('a.meta_title') ({{$language->name}})</label>
+                    <input
+                    type="text"
+                    class="js-maxlength form-control"
+                    id="{{$language->short}}-meta_title"
+                    name="{{$language->short}}[meta_title]"
+                    maxlength="255"
+                    placeholder="@lang('a.meta_title')"
+                    data-always-show="true"
+                    value="{{ $brand[$language->short]['meta_title'] ?? '' }}">
+                    <small class="describe">@lang('a.meta_title_hint')</small>
+                </div>
+                <div class="form-group">
+                    <label for="{{$language->short}}-meta_description">@lang('a.meta_description') ({{$language->name}})</label>
+                    <textarea
+                    class="js-maxlength form-control no-resize"
+                    id="{{$language->short}}-meta_description"
+                    name="{{$language->short}}[meta_description]"
+                    maxlength="255"
+                    rows="3"
+                    placeholder="@lang('a.meta_description')"
+                    data-always-show="true">{{ $brand[$language->short]['meta_description'] ?? '' }}</textarea>
+                    <small class="describe">@lang('a.meta_description_hint')</small>
+                </div>
             </div>
             @endforeach
             <div class="form-group">
