@@ -100,6 +100,7 @@ class Product extends Model
 
     public static function storeNewProd($info)
     {
+		return DB::transaction(function () use ($info) {
 		$mainlang = Language::getMainLang();
 		$link = Language::transliterate($info->$mainlang['title']);
 		$link = Language::checklink($link, 'link', 'products');
@@ -157,8 +158,10 @@ class Product extends Model
 
 		$product->save();
 		self::storeNewTranslation($info, $product->id);
+		FaqItem::syncForEntity('product', $product->id, $info->input('faq', []));
 
 		return true;
+		});
     }
 
 	public static function storeNewTranslation($info, $id)
@@ -223,6 +226,7 @@ class Product extends Model
 	
 	public static function updateProd($info, $id)
 	{
+		return DB::transaction(function () use ($info, $id) {
 		$mainlang = Language::getMainLang();
 		$charsArr = [];
 
@@ -282,8 +286,10 @@ class Product extends Model
 			]);
 
 		self::updateTranslation($info, $id);
+		FaqItem::syncForEntity('product', $id, $info->input('faq', []));
 
 		return true;
+		});
 	}
 
 

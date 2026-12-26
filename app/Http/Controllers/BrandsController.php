@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use DB;
 use App\Domain;
 use App\Brand;
+use App\FaqItem;
 use App\Language;
 use Illuminate\Http\Request;
 
@@ -35,6 +36,7 @@ class BrandsController extends Controller
 			'action' => $action,
 			'sourceColor' => $sourceColor,
 			'languages' => $languages,
+			'faq' => [],
 			'title' => $title
 		]);
 	}
@@ -72,6 +74,7 @@ class BrandsController extends Controller
 	{
 		$brand = Brand::findOrFail($id);
   		$brand->delete();
+		FaqItem::deleteForEntity('brand', $id);
 
 		$mainlang = Language::getMainLang();
 		$name = DB::table('brands_translations')->where('brand_id', $id)
@@ -98,6 +101,7 @@ class BrandsController extends Controller
 		$title = __('a.brands');
 		$sourceColor = Domain::getDomainColors();
 		$languages = Language::getLanguages();
+		$faq = FaqItem::groupedForEntity('brand', $id);
 		$action = 'update';
 
 		return view('brands.index',[
@@ -107,6 +111,7 @@ class BrandsController extends Controller
 			'domains' => $domains,
 			'sourceColor' => $sourceColor,
 			'languages' => $languages,
+			'faq' => $faq,
 			'title' => $title
 		]);
 	}

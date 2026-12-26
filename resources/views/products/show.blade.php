@@ -18,6 +18,7 @@
     <script src="{{ asset('js/plugins/jquery.maskedinput/jquery.maskedinput.min.js') }}"></script>
     <script src="{{ asset('js/plugins/ion-rangeslider/js/ion.rangeSlider.min.js') }}"></script>
     <script src="{{ asset('js/plugins/trumbowyg/dist/trumbowyg.js') }}"></script>
+    <script src="{{ asset('js/faq.js') }}"></script>
     <script>
         jQuery(function(){ One.helpers(['datepicker', 'colorpicker', 'maxlength', 'select2', 'masked-inputs', 'rangeslider']); });
         jQuery('.js-simplemde').trumbowyg({
@@ -50,6 +51,7 @@
                 @include('products.components.translations')
                 @include('products.components.landing')
                 @include('products.components.chars')
+                @include('components.faq')
             </div>
             <div class="col-md-6 col-xl-4">
                 @include('products.components.dependencies')

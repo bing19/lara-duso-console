@@ -19,6 +19,7 @@
     <script src="{{ asset('js/plugins/ion-rangeslider/js/ion.rangeSlider.min.js') }}"></script>
     <script src="{{ asset('js/plugins/dropzone/dropzone.min.js') }}"></script>
     <script src="{{ asset('js/plugins/trumbowyg/dist/trumbowyg.js') }}"></script>
+    <script src="{{ asset('js/faq.js') }}"></script>
     <script>
         jQuery(function(){ One.helpers(['datepicker', 'colorpicker', 'maxlength', 'select2', 'masked-inputs', 'rangeslider']); });
         jQuery('.js-simplemde').trumbowyg();

@@ -30,6 +30,7 @@ class Brand extends Model
 
 	public static function storeNewBrand($info)
 	{
+		return DB::transaction(function () use ($info) {
 		$mainlang = Language::getMainLang();
 
 		if ($info->link === null) {
@@ -54,8 +55,10 @@ class Brand extends Model
 
 		$brand->save();
 		self::storeNewTranslation($info, $brand->id);
+		FaqItem::syncForEntity('brand', $brand->id, $info->input('faq', []));
 
 		return true;
+		});
 	}
 
 	public static function storeNewTranslation($info, $id)
@@ -107,6 +110,7 @@ class Brand extends Model
 
 	public static function updateBrand($info, $id)
 	{
+		return DB::transaction(function () use ($info, $id) {
 		$mainlang = Language::getMainLang();
 
 		if (property_exists($info, "is_active") === FALSE) {
@@ -125,8 +129,10 @@ class Brand extends Model
 			]);
 
 		self::updateTranslation($info, $id);
+		FaqItem::syncForEntity('brand', $id, $info->input('faq', []));
 
 		return true;
+		});
 	}
 
 

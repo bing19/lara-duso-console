@@ -7,6 +7,7 @@ use \App\Line;
 use \App\Brand;
 use \App\Domain;
 use \App\Product;
+use \App\FaqItem;
 use \App\Category;
 use \App\Language;
 use Illuminate\Http\Request;
@@ -142,6 +143,7 @@ class ProductsController extends Controller
 			'domains' => $domains,
 			'sourceColor' => $sourceColor,
 			'languages' => $languages,
+			'faq' => [],
 			'title' => $title
 		]);
 	}
@@ -185,6 +187,7 @@ class ProductsController extends Controller
 		$lines = Line::getAllLines($source = '');
 		$sourceColor = Domain::getDomainColors();
 		$languages = Language::getLanguages();
+		$faq = FaqItem::groupedForEntity('product', $id);
 		
 		return view('products.edit',[
 			'categories' => $categories,
@@ -194,6 +197,7 @@ class ProductsController extends Controller
 			'lines' => $lines,
 			'sourceColor' => $sourceColor,
 			'languages' => $languages,
+			'faq' => $faq,
 			'title' => $title
 		]);
 	}
@@ -235,6 +239,7 @@ class ProductsController extends Controller
 			->where('lang', $mainlang)->value('title');
 
 		$product->delete();
+		FaqItem::deleteForEntity('product', $id);
 		DB::table('products_translations')
 			->where('product_id', $id)->delete();
 
@@ -275,6 +280,7 @@ class ProductsController extends Controller
 		if ($action == 'delete') {
 			foreach ($list as $value) {
 				Product::where('id', $value)->delete();
+				FaqItem::deleteForEntity('product', $value);
 				DB::table('products_translations')->where('product_id', $value)->delete();
 			}
 		}

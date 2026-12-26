@@ -144,6 +144,9 @@
                 </div>
             </div>
             @endforeach
+        </div>
+        @include('components.faq')
+        <div class="block-content">
             <div class="form-group">
                 <label for="link">@lang('a.link')</label>
                 <div class="input-group">
