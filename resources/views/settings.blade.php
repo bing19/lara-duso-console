@@ -20,8 +20,8 @@
     <script src="{{ asset('js/plugins/dropzone/dropzone.min.js') }}"></script>
     <script src="{{ asset('js/plugins/trumbowyg/dist/trumbowyg.js') }}"></script>
     <script>
-        jQuery(function(){ 
-            One.helpers(['datepicker', 'colorpicker', 'maxlength', 'select2', 'masked-inputs', 'rangeslider', 'table-tools-checkable']); 
+        jQuery(function(){
+            One.helpers(['datepicker', 'colorpicker', 'maxlength', 'select2', 'masked-inputs', 'rangeslider', 'table-tools-checkable']);
         });
         jQuery('textarea').trumbowyg();
     </script>
@@ -37,11 +37,20 @@
             <div class="col-12 col-md-5">
                 <div class="block">
                     <div class="block-header block-header-default">
-                        <h3 class="block-title">Листинг .ENV</small></h3>
+                        <h3 class="block-title">Листинг .ENV</h3>
                     </div>
                     <div class="block-content">
-                        Корневой каталог: /var/www/dusoMJ<br><br>
-                        <pre>{{ file_get_contents('/var/www/dusoMJ/duso.ua/.env') }}</pre>
+                        @php
+                            $envPath = '/var/www/dusoMJ/duso.ua/.env';
+                        @endphp
+                        @if(is_readable($envPath))
+                            Корневой каталог: /var/www/dusoMJ<br><br>
+                            <pre>{{ file_get_contents($envPath) }}</pre>
+                        @else
+                            <div class="text-muted">
+                                Файл конфигурации сайта не найден по пути: <code>{{ $envPath }}</code>
+                            </div>
+                        @endif
                     </div>
                 </div>
             </div>

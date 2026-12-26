@@ -89,7 +89,7 @@ class UsersController extends Controller
 		$title = 'Настройки';
 
 		return view('settings',[
-			'title' => $title 
+			'title' => $title,
 		]);
 	}
 

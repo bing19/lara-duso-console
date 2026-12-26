@@ -51,6 +51,11 @@ Route::get('/users/edit/{id}', 'UsersController@edit');
 Route::get('/profile', 'UsersController@profile');
 Route::get('/settings', 'UsersController@settings');
 Route::post('/users/update/{id}', 'UsersController@update');
+Route::get('/settings/currencies', 'CurrenciesController@index');
+Route::post('/settings/currencies/add', 'CurrenciesController@store');
+Route::post('/settings/currencies/update/{id}', 'CurrenciesController@update');
+Route::post('/settings/currencies/default/{id}', 'CurrenciesController@setDefault');
+Route::post('/settings/currencies/delete/{id}', 'CurrenciesController@destroy');
 
 // Clients routes
 Route::get('/clients', 'ClientsController@index');
